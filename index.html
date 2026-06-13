@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark" data-lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>berlco_alt — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0ede8;--bg2: #e5e0d8;--bg3: #d8d2c9;
+  --surface: #ffffff;--surface2: #f7f4f0;
+  --text: #1a1714;--text2: #4a4540;--text3: #7a736a;
+  --accent: #e8532a;--border: rgba(26,23,20,0.12);--border2: rgba(26,23,20,0.05);
+  --nav-bg: rgba(240,237,232,0.9);
+}
+[data-theme="dark"] {
+  --bg: #0e0c0b;--bg2: #161310;--bg3: #1e1a16;
+  --surface: #1e1a16;--surface2: #252019;
+  --text: #f0ede8;--text2: #c4bcb2;--text3: #7a726a;
+  --border: rgba(240,237,232,0.10);--border2: rgba(240,237,232,0.04);
+  --nav-bg: rgba(14,12,11,0.9);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--text);transition:background .3s,color .3s;overflow-x:hidden}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:60px;background:var(--nav-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Space Mono',monospace;font-size:15px;font-weight:700;color:var(--text);text-decoration:none}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--text3);text-decoration:none;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-controls{display:flex;align-items:center;gap:12px}
+
+/* CERT TAB BUTTON */
+.cert-tab-btn{
+  display:flex;align-items:center;gap:7px;
+  font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.06em;
+  background:var(--bg3);border:1px solid var(--border);border-radius:2px;
+  padding:6px 12px;color:var(--text3);cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s;
+  text-transform:uppercase;
+}
+.cert-tab-btn:hover{border-color:var(--accent);color:var(--accent)}
+.cert-tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.cert-tab-btn svg{width:13px;height:13px;flex-shrink:0}
+
+.lang-toggle{display:flex;align-items:center;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;background:var(--bg3);border:1px solid var(--border);border-radius:2px;overflow:hidden;cursor:pointer}
+.lang-btn{padding:6px 10px;color:var(--text3);transition:background .2s,color .2s;border:none;background:transparent;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;cursor:pointer;letter-spacing:.06em}
+.lang-btn.active{background:var(--accent);color:#fff}
+
+.theme-toggle{width:42px;height:22px;background:var(--bg3);border:1px solid var(--border);border-radius:11px;cursor:pointer;position:relative;flex-shrink:0}
+.theme-toggle::after{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;background:var(--accent);border-radius:50%;transition:transform .3s}
+[data-theme="light"] .theme-toggle::after{transform:translateX(20px)}
+
+/* PAGES */
+#page-main{display:block}
+#page-certs{display:none}
+
+body.certs-open #page-main{display:none}
+body.certs-open #page-certs{display:block}
+
+/* MAIN PAGE */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:80px 5% 60px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--border2) 1px,transparent 1px),linear-gradient(90deg,var(--border2) 1px,transparent 1px);background-size:60px 60px}
+.hero-glow{position:absolute;top:-10%;right:-5%;width:60vw;height:60vw;max-width:700px;background:radial-gradient(circle,rgba(232,83,42,.12) 0%,transparent 65%);pointer-events:none;animation:glowPulse 6s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{opacity:1}50%{opacity:.5}}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--accent);border:1px solid var(--accent);padding:6px 14px;border-radius:2px;margin-bottom:28px;opacity:0;animation:fadeUp .5s .1s ease forwards}
+.badge-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:blink 1.5s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero-name{font-size:clamp(52px,9vw,118px);font-weight:800;line-height:.9;letter-spacing:-.04em;opacity:0;animation:fadeUp .5s .2s ease forwards}
+.hero-name .acc{color:var(--accent)}
+.hero-name .outline{display:block;-webkit-text-stroke:1.5px var(--text2);color:transparent}
+.hero-sub{font-family:'Space Mono',monospace;font-size:clamp(12px,1.5vw,17px);color:var(--text3);margin:20px 0 36px;opacity:0;animation:fadeUp .5s .3s ease forwards}
+.hero-sub span{color:var(--text2)}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fadeUp .5s .4s ease forwards}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;text-decoration:none;border-radius:2px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{box-shadow:0 8px 24px rgba(232,83,42,.3)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+section{padding:100px 5%}
+.label{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.label::after{content:'';width:40px;height:1px;background:var(--accent);opacity:.5}
+.sec-title{font-size:clamp(30px,5vw,60px);font-weight:800;letter-spacing:-.03em;line-height:1;margin-bottom:48px}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.about-text p{font-size:17px;line-height:1.7;color:var(--text2);margin-bottom:18px}
+.about-text strong{color:var(--text);font-weight:700}
+.about-text em{color:var(--accent);font-style:normal;font-weight:700}
+.skills-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.skill{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.04em;color:var(--text2);background:var(--surface);border:1px solid var(--border);padding:7px 14px;border-radius:2px;transition:all .2s;cursor:default}
+.skill:hover{background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(-2px)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.stat{background:var(--surface);border:1px solid var(--border);padding:28px 24px;transition:border-color .2s,transform .2s}
+.stat:hover{border-color:var(--accent);transform:translateY(-3px)}
+.stat-n{font-size:48px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.stat-n span{color:var(--accent)}
+.stat-l{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--text3);text-transform:uppercase;margin-top:4px}
+
+.marquee-section{overflow:hidden;background:var(--accent);padding:18px 0}
+.marquee-track{display:flex;width:max-content;animation:marquee 25s linear infinite}
+.marquee-item{display:flex;align-items:center;gap:20px;padding:0 28px;font-size:clamp(16px,2.2vw,26px);font-weight:800;color:rgba(255,255,255,.9);white-space:nowrap;flex-shrink:0}
+.mdot{width:6px;height:6px;background:rgba(255,255,255,.4);border-radius:50%;flex-shrink:0}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.proj-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;flex-wrap:wrap;gap:16px}
+.proj-header .sec-title{margin-bottom:0}
+.proj-count{font-family:'Space Mono',monospace;font-size:13px;color:var(--text3)}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.proj-card{background:var(--surface);border:1px solid var(--border);padding:32px 28px;display:flex;flex-direction:column;text-decoration:none;color:inherit;min-height:260px;position:relative;overflow:hidden;transition:border-color .25s,transform .25s}
+.proj-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.proj-card.wide{grid-column:span 2}
+.proj-num{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--text3);margin-bottom:18px}
+.proj-name{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-bottom:10px;flex:1}
+.proj-desc{font-size:13px;line-height:1.6;color:var(--text3);margin-bottom:20px}
+.proj-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.proj-tag{font-family:'Space Mono',monospace;font-size:10px;color:var(--accent);border:1px solid var(--accent);padding:3px 8px;border-radius:2px;letter-spacing:.04em;text-transform:uppercase}
+.proj-arr{align-self:flex-end;width:36px;height:36px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .25s}
+.proj-card:hover .proj-arr{background:var(--accent);border-color:var(--accent);color:#fff;transform:rotate(45deg)}
+
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.contact-title{font-size:clamp(32px,5vw,68px);font-weight:800;letter-spacing:-.04em;line-height:.95;margin-bottom:24px}
+.contact-title em{color:var(--accent);font-style:normal}
+.contact-sub{font-size:16px;color:var(--text2);line-height:1.6;margin-bottom:36px}
+.clink{display:flex;align-items:center;gap:14px;padding:18px 22px;background:var(--surface);border:1px solid var(--border);text-decoration:none;color:inherit;border-radius:2px;transition:border-color .2s,transform .2s}
+.clink:hover{border-color:var(--accent);transform:translateX(6px)}
+.clink-ico{width:40px;height:40px;background:var(--bg3);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;transition:background .2s}
+.clink:hover .clink-ico{background:var(--accent)}
+.clink-txt strong{display:block;font-size:14px;font-weight:700;margin-bottom:2px}
+.clink-txt span{font-family:'Space Mono',monospace;font-size:11px;color:var(--text3)}
+
+footer{padding:36px 5%;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.foot-nick{font-family:'Space Mono',monospace;font-size:12px;color:var(--text3)}
+.foot-nick strong{color:var(--accent)}
+.gh-link{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text2);transition:color .2s}
+.gh-link:hover{color:var(--accent)}
+.gh-link svg{width:26px;height:26px;transition:transform .3s}
+.gh-link:hover svg{transform:scale(1.15)}
+.gh-link span{font-family:'Space Mono',monospace;font-size:12px}
+.foot-copy{font-family:'Space Mono',monospace;font-size:11px;color:var(--text3)}
+
+/* CERTS PAGE */
+#page-certs{min-height:100vh;padding-top:60px}
+.certs-hero{padding:80px 5% 60px;position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
+.certs-hero-bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--border2) 1px,transparent 1px),linear-gradient(90deg,var(--border2) 1px,transparent 1px);background-size:60px 60px}
+.certs-hero-glow{position:absolute;top:-20%;left:-5%;width:50vw;height:50vw;max-width:600px;background:radial-gradient(circle,rgba(232,83,42,.10) 0%,transparent 65%);pointer-events:none;animation:glowPulse 6s ease-in-out infinite}
+.certs-hero-inner{position:relative;z-index:1}
+.certs-hero-badge{display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--accent);border:1px solid var(--accent);padding:6px 14px;border-radius:2px;margin-bottom:22px}
+.certs-title{font-size:clamp(40px,7vw,96px);font-weight:800;line-height:.9;letter-spacing:-.04em}
+.certs-title .outline{display:block;-webkit-text-stroke:1.5px var(--text2);color:transparent}
+.certs-sub{font-family:'Space Mono',monospace;font-size:13px;color:var(--text3);margin-top:20px}
+
+.certs-body{padding:72px 5%}
+.cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px}
+.cert-card{background:var(--surface);border:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;transition:border-color .25s,transform .25s}
+.cert-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.cert-img-wrap{position:relative;overflow:hidden;aspect-ratio:16/9}
+.cert-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.cert-card:hover .cert-img-wrap img{transform:scale(1.03)}
+.cert-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,rgba(0,0,0,.55) 100%);pointer-events:none}
+.cert-body{padding:24px 28px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cert-issuer{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--accent);text-transform:uppercase}
+.cert-name{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.cert-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:2px}
+.cert-date{font-family:'Space Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:.06em}
+.cert-id{font-family:'Space Mono',monospace;font-size:10px;color:var(--text3)}
+.cert-id span{color:var(--accent)}
+.cert-verify{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:12px;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--text3);text-decoration:none;text-transform:uppercase;border-top:1px solid var(--border);transition:color .2s;margin-top:16px}
+.cert-verify:hover{color:var(--accent)}
+.cert-verify::after{content:'↗';transition:transform .2s}
+.cert-verify:hover::after{transform:translate(2px,-2px)}
+
+/* LIGHTBOX */
+.lightbox{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .25s}
+.lightbox.open{opacity:1;pointer-events:all}
+.lightbox img{max-width:100%;max-height:90vh;object-fit:contain;border:1px solid var(--border);box-shadow:0 24px 80px rgba(0,0,0,.6);transform:scale(.95);transition:transform .25s}
+.lightbox.open img{transform:scale(1)}
+.lightbox-close{position:absolute;top:20px;right:24px;font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:var(--text3);cursor:pointer;letter-spacing:.08em;border:1px solid var(--border);padding:6px 12px;border-radius:2px;background:var(--bg3);transition:color .2s,border-color .2s}
+.lightbox-close:hover{color:var(--accent);border-color:var(--accent)}
+.cert-img-wrap{cursor:zoom-in}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.reveal.on{opacity:1;transform:translateY(0)}
+
+[data-lang="ru"] .en{display:none}
+[data-lang="en"] .ru{display:none}
+
+@media(max-width:860px){
+  .about-grid,.contact-inner{grid-template-columns:1fr;gap:48px}
+  .proj-grid{grid-template-columns:1fr}
+  .proj-card.wide{grid-column:span 1}
+  .cert-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  /* cert label visible on mobile too */
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo" id="logoLink">berlco<span>_alt</span></a>
+  <ul class="nav-links">
+    <li><a href="#about"><span class="ru">О себе</span><span class="en">About</span></a></li>
+    <li><a href="#projects"><span class="ru">Проекты</span><span class="en">Projects</span></a></li>
+    <li><a href="#contact"><span class="ru">Контакт</span><span class="en">Contact</span></a></li>
+  </ul>
+  <div class="nav-controls">
+    <button class="cert-tab-btn" id="certTabBtn">
+      <span class="cert-label ru">Сертификаты</span>
+      <span class="cert-label en">Certificates</span>
+    </button>
+    <div class="lang-toggle">
+      <button class="lang-btn active" data-l="ru">RU</button>
+      <button class="lang-btn" data-l="en">EN</button>
+    </div>
+    <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme"></button>
+  </div>
+</nav>
+
+<!-- MAIN PAGE -->
+<div id="page-main">
+
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div style="position:relative;z-index:1;max-width:860px">
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      <span class="ru">ОТКРЫТ ДЛЯ ПРОЕКТОВ</span>
+      <span class="en">AVAILABLE FOR PROJECTS</span>
+    </div>
+    <h1 class="hero-name">
+      berlco<span class="acc">_</span>alt
+      <span class="outline ru">разработчик</span>
+      <span class="outline en">developer</span>
+    </h1>
+    <p class="hero-sub">
+      <span class="ru"><span>Веб-разработчик</span> &nbsp;/&nbsp; <span>Геймдев</span> &nbsp;/&nbsp; <span>UI Дизайнер</span></span>
+      <span class="en"><span>Web Developer</span> &nbsp;/&nbsp; <span>Game Creator</span> &nbsp;/&nbsp; <span>UI Designer</span></span>
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">
+        <span class="ru">Смотреть проекты →</span>
+        <span class="en">View Projects →</span>
+      </a>
+      <a href="#contact" class="btn btn-outline">
+        <span class="ru">Написать</span>
+        <span class="en">Get in touch</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-grid">
+    <div class="reveal">
+      <div class="label"><span class="ru">О себе</span><span class="en">About me</span></div>
+      <h2 class="sec-title"><span class="ru">Кто я</span><span class="en">Who I am</span></h2>
+      <div class="about-text">
+        <p class="ru">Привет! Я <strong>berlco_alt</strong> — веб-разработчик и дизайнер, который создаёт <em>нестандартные проекты</em> с характером.</p>
+        <p class="en">Hey! I'm <strong>berlco_alt</strong> — a web developer and designer who builds <em>unconventional projects</em> with personality.</p>
+        <p class="ru">Мои работы — смесь <strong>игровых механик</strong> и <strong>продуманного UX</strong>. Каждый проект — эксперимент в поиске баланса между функциональностью и визуальным стилем.</p>
+        <p class="en">My work blends <strong>game mechanics</strong> and <strong>thoughtful UX</strong>. Each project is an experiment in finding the balance between function and visual style.</p>
+        <p class="ru">Работаю с фронтендом и бекендом, создаю интерактивные приложения и браузерные игры. Неравнодушен к тёмным темам и неоновым акцентам.</p>
+        <p class="en">I work with frontend and backend, build interactive apps and browser games. Big fan of dark themes and neon accents.</p>
+      </div>
+      <div class="label" style="margin-top:32px;margin-bottom:14px">Stack</div>
+      <div class="skills-wrap">
+        <span class="skill">HTML5</span><span class="skill">CSS3</span>
+        <span class="skill">JavaScript</span><span class="skill">Canvas API</span>
+        <span class="skill">Web Animations</span><span class="skill">Responsive Design</span>
+        <span class="skill">UI/UX</span><span class="skill">Git</span>
+        <span class="skill">GitHub Pages</span><span class="skill">Netlify</span>
+      </div>
+    </div>
+    <div class="stats reveal" style="transition-delay:.12s">
+      <div class="stat">
+        <div class="stat-n">6<span>+</span></div>
+        <div class="stat-l"><span class="ru">Проектов</span><span class="en">Projects</span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">∞</div>
+        <div class="stat-l"><span class="ru">Идей</span><span class="en">Ideas</span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">01</div>
+        <div class="stat-l">Developer</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">24<span>/7</span></div>
+        <div class="stat-l"><span class="ru">В коде</span><span class="en">In code</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item">berlco_alt<div class="mdot"></div></div>
+    <div class="marquee-item">Web Developer<div class="mdot"></div></div>
+    <div class="marquee-item">Game Creator<div class="mdot"></div></div>
+    <div class="marquee-item">UI Designer<div class="mdot"></div></div>
+    <div class="marquee-item">CyberWave<div class="mdot"></div></div>
+    <div class="marquee-item">CyberOS<div class="mdot"></div></div>
+    <div class="marquee-item">Koto-Kosmos<div class="mdot"></div></div>
+    <div class="marquee-item">berlco_alt<div class="mdot"></div></div>
+    <div class="marquee-item">Web Developer<div class="mdot"></div></div>
+    <div class="marquee-item">Game Creator<div class="mdot"></div></div>
+    <div class="marquee-item">UI Designer<div class="mdot"></div></div>
+    <div class="marquee-item">CyberWave<div class="mdot"></div></div>
+    <div class="marquee-item">CyberOS<div class="mdot"></div></div>
+    <div class="marquee-item">Koto-Kosmos<div class="mdot"></div></div>
+  </div>
+</div>
+
+<section id="projects" style="background:var(--bg2)">
+  <div class="proj-header">
+    <div>
+      <div class="label"><span class="ru">Мои работы</span><span class="en">My work</span></div>
+      <h2 class="sec-title"><span class="ru">Проекты</span><span class="en">Projects</span></h2>
+    </div>
+    <div class="proj-count"><span class="ru">6 проектов</span><span class="en">6 projects</span></div>
+  </div>
+  <div class="proj-grid">
+    <a href="https://berlco-alt.github.io/game-IT/" target="_blank" class="proj-card wide reveal">
+      <div class="proj-num">01</div>
+      <div class="proj-name"><span class="ru">Побег от багов</span><span class="en">Bug Escape</span></div>
+      <div class="proj-desc ru">Браузерная игра — убегай от багов, пока не поймали. Нарастающий хаос и аркадная динамика.</div>
+      <div class="proj-desc en">A browser game — escape the bugs before they catch you. Escalating chaos and arcade dynamics.</div>
+      <div class="proj-tags"><span class="proj-tag">Game</span><span class="proj-tag">JavaScript</span><span class="proj-tag">Canvas</span></div>
+      <div class="proj-arr">→</div>
+    </a>
+    <a href="https://berlco-alt.github.io/Planner-Infinity/" target="_blank" class="proj-card reveal" style="transition-delay:.05s">
+      <div class="proj-num">02</div>
+      <div class="proj-name">Planner Infinity</div>
+      <div class="proj-desc ru">Бесконечный планировщик задач. Организуй хаос в продуктивность.</div>
+      <div class="proj-desc en">An infinite task planner. Turn chaos into productivity.</div>
+      <div class="proj-tags"><span class="proj-tag">App</span><span class="proj-tag">Productivity</span></div>
+      <div class="proj-arr">→</div>
+    </a>
+    <a href="https://koto-kosmos.netlify.app/" target="_blank" class="proj-card reveal" style="transition-delay:.08s">
+      <div class="proj-num">03</div>
+      <div class="proj-name">Koto-Kosmos</div>
+      <div class="proj-desc ru">Космическое путешествие в мир котов и вселенной. Уютный проект с душой.</div>
+      <div class="proj-desc en">A cosmic journey into the world of cats and the universe. A cozy project with heart.</div>
+      <div class="proj-tags"><span class="proj-tag">Creative</span><span class="proj-tag">CSS</span></div>
+      <div class="proj-arr">→</div>
+    </a>
+    <a href="https://berlco-alt.github.io/CyberWave/" target="_blank" class="proj-card reveal" style="transition-delay:.11s">
+      <div class="proj-num">04</div>
+      <div class="proj-name">CyberWave</div>
+      <div class="proj-desc ru">Кибер-плеер прямо в браузере. Неоновые волны и футуристический дизайн.</div>
+      <div class="proj-desc en">Cyber player directly in the browser. Neon waves and futuristic design.</div>
+      <div class="proj-tags"><span class="proj-tag">Cyber</span><span class="proj-tag">Visual</span></div>
+      <div class="proj-arr">→</div>
+    </a>
+    <a href="https://berlco-alt.github.io/CyberOS/" target="_blank" class="proj-card reveal" style="transition-delay:.14s">
+      <div class="proj-num">05</div>
+      <div class="proj-name">CyberOS</div>
+      <div class="proj-desc ru">Виртуальная ОС в браузере. Полноценный Cyber-интерфейс первой версии.</div>
+      <div class="proj-desc en">A virtual OS in the browser. Full Cyber interface, first version.</div>
+      <div class="proj-tags"><span class="proj-tag">OS</span><span class="proj-tag">Interface</span></div>
+      <div class="proj-arr">→</div>
+    </a>
+    <a href="https://berlco-alt.github.io/CyberOS-V2/" target="_blank" class="proj-card wide reveal" style="transition-delay:.17s">
+      <div class="proj-num">06</div>
+      <div class="proj-name">CyberOS V2</div>
+      <div class="proj-desc ru">Переработанный интерфейс, новые возможности — эволюция системы с ещё большим количеством киберпанка.</div>
+      <div class="proj-desc en">Redesigned interface, new features — the system's evolution with even more cyberpunk.</div>
+      <div class="proj-tags"><span class="proj-tag">OS v2</span><span class="proj-tag">Interface</span><span class="proj-tag">Cyberpunk</span></div>
+      <div class="proj-arr">→</div>
+    </a>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <div class="label"><span class="ru">Контакт</span><span class="en">Get in touch</span></div>
+      <h2 class="contact-title">
+        <span class="ru">Есть идея?<br>Давай <em>создадим</em><br>что-то крутое</span>
+        <span class="en">Got an idea?<br>Let's <em>build</em><br>something cool</span>
+      </h2>
+      <p class="contact-sub ru">Открыт к новым проектам, коллаборациям и интересным идеям. Пишите — всегда рад пообщаться.</p>
+      <p class="contact-sub en">Open to new projects, collaborations, and interesting ideas. Reach out — always happy to talk.</p>
+    </div>
+    <div class="reveal" style="transition-delay:.12s">
+      <a href="https://github.com/berlco-alt" target="_blank" class="clink">
+        <div class="clink-ico">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </div>
+        <div class="clink-txt">
+          <strong>GitHub</strong>
+          <span>github.com/berlco-alt</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-nick">© 2026 <strong>berlco_alt</strong></div>
+  <a href="https://github.com/berlco-alt" target="_blank" class="gh-link">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+    <span>berlco-alt</span>
+  </a>
+  <div class="foot-copy"><span class="ru">Сделано с душой</span><span class="en">Built with passion</span></div>
+</footer>
+
+</div><!-- /page-main -->
+
+<!-- CERTIFICATES PAGE -->
+<div id="page-certs">
+  <div class="certs-hero">
+    <div class="certs-hero-bg"></div>
+    <div class="certs-hero-glow"></div>
+    <div class="certs-hero-inner">
+      <div class="certs-hero-badge">
+        <div class="badge-dot"></div>
+        <span class="ru">ОБУЧЕНИЕ</span><span class="en">EDUCATION</span>
+      </div>
+      <h1 class="certs-title">
+        <span class="ru">Серти<span style="color:var(--accent)">_</span></span><span class="en">Certi<span style="color:var(--accent)">_</span></span>
+        <span class="outline ru">фикаты</span><span class="outline en">ficates</span>
+      </h1>
+      <p class="certs-sub ru">Пройденные курсы и подтверждённые знания</p>
+      <p class="certs-sub en">Completed courses and verified knowledge</p>
+    </div>
+  </div>
+
+  <div class="certs-body">
+    <div class="cert-grid">
+
+      <div class="cert-card">
+        <div class="cert-img-wrap">
+          <img src="cert_ai_foundations.jpg" alt="AI Foundations Certificate">
+          <div class="cert-overlay"></div>
+        </div>
+        <div class="cert-body">
+          <div class="cert-issuer">OpenAI Academy</div>
+          <div class="cert-name">AI Foundations</div>
+          <div class="cert-meta">
+            <div class="cert-date">13 June 2026</div>
+            <div class="cert-id">ID: <span>5aof3urkyt</span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-img-wrap">
+          <img src="cert_applied_ai_foundations.jpg" alt="Applied AI Foundations Certificate">
+          <div class="cert-overlay"></div>
+        </div>
+        <div class="cert-body">
+          <div class="cert-issuer">OpenAI Academy</div>
+          <div class="cert-name">Applied AI Foundations</div>
+          <div class="cert-meta">
+            <div class="cert-date">13 June 2026</div>
+            <div class="cert-id">ID: <span>dwmh8x5mnb</span></div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="foot-nick">© 2026 <strong>berlco_alt</strong></div>
+    <a href="https://github.com/berlco-alt" target="_blank" class="gh-link">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      <span>berlco-alt</span>
+    </a>
+    <div class="foot-copy"><span class="ru">Сделано с душой</span><span class="en">Built with passion</span></div>
+  </footer>
+</div><!-- /page-certs -->
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-close" id="lightboxClose">✕ ESC</div>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+// Theme
+document.getElementById('themeBtn').addEventListener('click',()=>{
+  document.documentElement.dataset.theme =
+    document.documentElement.dataset.theme==='dark'?'light':'dark';
+});
+
+// Lang
+const html = document.documentElement;
+document.querySelectorAll('.lang-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const l = btn.dataset.l;
+    html.dataset.lang = l;
+    html.lang = l;
+    document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active', b.dataset.l===l));
+  });
+});
+
+// Tab switching
+const certBtn = document.getElementById('certTabBtn');
+const logoLink = document.getElementById('logoLink');
+
+certBtn.addEventListener('click',()=>{
+  const isOpen = document.body.classList.toggle('certs-open');
+  certBtn.classList.toggle('active', isOpen);
+  window.scrollTo(0,0);
+});
+
+logoLink.addEventListener('click',(e)=>{
+  if(document.body.classList.contains('certs-open')){
+    e.preventDefault();
+    document.body.classList.remove('certs-open');
+    certBtn.classList.remove('active');
+    window.scrollTo(0,0);
+  }
+});
+
+// Lightbox
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', e => { if(e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLightbox(); });
+
+document.querySelectorAll('.cert-img-wrap img').forEach(img => {
+  img.addEventListener('click', () => {
+    lightboxImg.src = img.src;
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+});
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
